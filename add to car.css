@@ -1,0 +1,106 @@
+/* ...existing code... */
+
+/* Flexbox for better alignment */
+.all {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    margin-top: 80px;
+}
+
+/* Cart Table Styling */
+.cartList table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+}
+
+.cartList th, .cartList td {
+    padding: 14px 10px;
+    text-align: center;
+}
+
+.cartList th {
+    background: #f7c59f;
+    color: #333;
+    font-size: 1.1em;
+    border-bottom: 2px solid #e67e22;
+}
+
+.cartList tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+.cartList tr:hover td {
+    background: #ffe5d0;
+    transition: 0.2s;
+}
+
+/* Remove Button Styling */
+.remove-btn {
+    background: #e67e22;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 5px;
+    cursor: not-allowed;
+    opacity: 0.6;
+    font-weight: bold;
+}
+
+/* Total Section Styling */
+.total {
+    margin-top: 0;
+    padding: 24px 32px;
+    height: auto;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.total table {
+    width: 100%;
+    background: transparent;
+}
+
+.total td {
+    padding: 10px 6px;
+    font-size: 1.05em;
+}
+
+.total tr:last-child td {
+    font-size: 1.2em;
+    color: #e67e22;
+    font-weight: bold;
+}
+
+/* Checkout Button Styling */
+.checkout-btn {
+    margin-top: 18px;
+    width: 100%;
+    background: #e67e22;
+    color: #fff;
+    border: none;
+    padding: 12px 0;
+    border-radius: 6px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: not-allowed;
+    opacity: 0.7;
+    letter-spacing: 1px;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .all {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+    }
+    .cartList, .total {
+        width: 95%;
+        padding-left: 0;
+    }
+}
