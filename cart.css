@@ -1,0 +1,61 @@
+/* General page styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f7f7f7;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+/* Container for heading */
+.container_text {
+    text-align: center;
+    padding: 40px 0 20px 0;
+    background-color: #4CAF50;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+/* Table styling */
+table {
+    border-collapse: collapse;
+    width: 80%;
+    margin: 20px auto;
+    background-color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Table headers */
+table th {
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px;
+    font-size: 16px;
+}
+
+/* Table cells */
+table td {
+    padding: 15px;
+    font-size: 15px;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+/* Table row hover effect */
+table tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* Remove button styling */
+button[name="remove"] {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3
+}

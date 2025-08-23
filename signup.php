@@ -1,35 +1,47 @@
 <?php
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "userdb";
+include 'db.php';
+session_start();
 
-// Connect
-$conn = new mysqli($servername, $username, $password, $dbname);
-if ($conn->connect_error) { die("Connection failed: " . $conn->connect_error); }
+if(isset($_POST['signup'])){
+    $first_name = $_POST['first_name'];
+    $last_name = $_POST['last_name'];
+    $username = $_POST['username'];
+    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+    $role = $_POST['role'];
 
-$firstname = $_POST['firstname'];
-$lastname = $_POST['lastname'];
-$phone = $_POST['phone'];
-$dob = $_POST['dob'];
-$password = $_POST['password'];
-$confirm = $_POST['confirm'];
-$role = $_POST['role'];
-
-if ($password !== $confirm) { die("Passwords do not match!"); }
-
-// Hash password
-$hashed = password_hash($password, PASSWORD_DEFAULT);
-
-// Insert
-$sql = "INSERT INTO users (firstname, lastname, phone, dob, password, role)
-        VALUES ('$firstname', '$lastname', '$phone', '$dob', '$hashed', '$role')";
-
-if ($conn->query($sql) === TRUE) {
-    echo "Signup successful! <a href='login.html'>Login here</a>";
-} else {
-    echo "Error: " . $sql . "<br>" . $conn->error;
+    $check = $conn->query("SELECT * FROM users WHERE username='$username'");
+    if($check->num_rows > 0){
+        $error = "Username already exists!";
+    } else {
+        $conn->query("INSERT INTO users(first_name,last_name,username,password,role) VALUES('$first_name','$last_name','$username','$password','$role')");
+        header("Location: login.php");
+        exit();
+    }
 }
-
-$conn->close();
 ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="form-container">
+    <h2>Sign Up</h2>
+    <?php if(isset($error)) echo "<p class='error-msg'>$error</p>"; ?>
+    <form action="" method="POST" class="form-box">
+        <input type="text" name="first_name" placeholder="First Name" required>
+        <input type="text" name="last_name" placeholder="Last Name" required>
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <select name="role" required>
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+        </select>
+        <button type="submit" name="signup">Sign Up</button>
+        <p>Already have an account? <a href="login.php">Login here</a></p>
+    </form>
+</div>
+</body>
+</html>

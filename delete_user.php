@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-// ✅ Only admin can delete users
+// Only admin can delete users
 if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     header("Location: login.html");
     exit();

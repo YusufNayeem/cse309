@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHOP Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #fff8f6; /* Soft whitish coral */
+      color: #333;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #fff;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: coral;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 2px;
+      background: coral;
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: coral;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .user {
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* Main content */
+    .content {
+      padding: 40px;
+      flex: 1;
+    }
+
+    /* Cards Section */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 30px 20px;
+      border-radius: 14px;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 12px;
+      color: #666;
+    }
+
+    .card p {
+      font-size: 26px;
+      font-weight: bold;
+      color: coral;
+    }
+
+    /* Table Section */
+    .table-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+    }
+
+    .table-container h3 {
+      margin-bottom: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 10px;
+    }
+
+    thead {
+      background: #ffe6df; /* light coral tint */
+    }
+
+    table th {
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 14px;
+      color: #444;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    table td {
+      padding: 14px 16px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s;
+    }
+
+    tbody tr {
+      transition: transform 0.25s ease;
+    }
+
+    tbody tr:hover {
+      transform: scale(1.02);
+    }
+
+    tbody tr:hover td {
+      background: #fff3f0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+      .nav-links {
+        display: none; /* hidden on small screens */
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">SHOP</div>
+    <div class="nav-links">
+      <a href="#">Dashboard</a>
+      <a href="#">Orders</a>
+      <a href="#">Products</a>
+      <a href="#">Earnings</a>
+      <a href="#">Settings</a>
+    </div>
+    <div class="user">👤 Seller</div>
+  </nav>
+
+  <!-- Content -->
+  <div class="content">
+    <!-- Cards -->
+    <div class="cards">
+      <div class="card">
+        <h3>Total Sales</h3>
+        <p>$12,340</p>
+      </div>
+      <div class="card">
+        <h3>Orders</h3>
+        <p>320</p>
+      </div>
+      <div class="card">
+        <h3>Products</h3>
+        <p>58</p>
+      </div>
+      <div class="card">
+        <h3>Earnings</h3>
+        <p>$8,750</p>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+      <h3>Recent Products</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Wireless Headphones</td>
+            <td>Electronics</td>
+            <td>$120</td>
+            <td>In Stock</td>
+          </tr>
+          <tr>
+            <td>Running Shoes</td>
+            <td>Sportswear</td>
+            <td>$85</td>
+            <td>Out of Stock</td>
+          </tr>
+          <tr>
+            <td>Coffee Maker</td>
+            <td>Home Appliances</td>
+            <td>$60</td>
+            <td>In Stock</td>
+          </tr>
+          <tr>
+            <td>Smartwatch</td>
+            <td>Electronics</td>
+            <td>$150</td>
+            <td>In Stock</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

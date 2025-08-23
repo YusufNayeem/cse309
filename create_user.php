@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-// ✅ Only admin can create accounts
+// Only admin can create accounts
 if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     header("Location: login.html");
     exit();
@@ -35,9 +35,9 @@ $sql = "INSERT INTO users (firstname, lastname, phone, dob, password, role)
         VALUES ('$firstname', '$lastname', '$phone', '$dob', '$hashed', '$role')";
 
 if ($conn->query($sql) === TRUE) {
-    echo "✅ Account created successfully! <a href='admin.php'>Back to Admin Panel</a>";
+    echo "Account created successfully! <a href='admin.php'>Back to Admin Panel</a>";
 } else {
-    echo "❌ Error: " . $sql . "<br>" . $conn->error;
+    echo "Error: " . $sql . "<br>" . $conn->error;
 }
 
 $conn->close();
